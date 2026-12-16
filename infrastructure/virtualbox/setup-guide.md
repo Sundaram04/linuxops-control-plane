@@ -1,0 +1,11 @@
+# Build the three VirtualBox guests
+
+1. Open [VirtualBox downloads](https://www.virtualbox.org/wiki/Downloads) and install the Windows host package. Download the [Ubuntu Server 24.04 LTS ISO](https://releases.ubuntu.com/24.04/) and compare Get-FileHash -Algorithm SHA256 with the corresponding Ubuntu SHA256SUMS entry.
+2. Check [network overlap](network-design.md). In VirtualBox Manager open Tools → Network → Host-only Networks, create or select the lab adapter, set 192.168.56.1/24, and disable its DHCP server.
+3. Create each VM from the [specifications](vm-specifications.md). Select the ISO, choose manual installation, and set the VM folder to the project's ignored .vms folder. Before boot, set Network Adapter 1 to NAT and Adapter 2 to Host-Only Adapter with the lab adapter selected. Keep Cable Connected checked on both.
+4. Install Ubuntu Server with the VM's exact hostname and an administrator username such as opsadmin. Use the Installer's guided storage on the empty lab VDI and select OpenSSH Server. Leave Adapter 1 on DHCP. Eject the ISO and boot into the new installation.
+5. In the VM console run ip -br link, ip -br address, and ip route. In each VM match Adapter 2 by its VirtualBox MAC address before configuring it. Back up existing Netplan files. Place the filled [example](../configs/host-only.netplan.yaml.example) in /etc/netplan/90-linuxops-lab.yaml with sudo install -o root -g root -m 0600. An existing stanza for that interface must be reconciled before applying. Run sudo netplan generate then sudo netplan try at the console. Verify the peer and NAT routes before accepting. On failure let the confirmation time out, remove or correct the added file from the console, and reapply the previous config.
+6. On all three guests, edit /etc/hosts with sudoedit, preserving localhost and IPv6 entries. Add the three inventory mappings. If an installer-created 127.0.1.1 entry names the local host, remove that duplicate name so the lab name resolves to its private IP. Verify all three getent hosts lookups.
+7. Follow the [guest setup and SSH sequence](../../docs/installation-guide.md). Validate UFW and key-based access on a second connection. Record only the actual topology and sanitized output in the Phase 1 test report.
+
+Use the VirtualBox console for recovery and take a clean snapshot of each guest after validating the baseline.
