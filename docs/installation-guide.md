@@ -14,7 +14,7 @@ cat /etc/apt/sources.list.d/ubuntu.sources
 sudo apt update
 sudo apt install openssh-server ufw logrotate cron acl curl wget git nano htop tree jq \
   dnsutils iproute2 iputils-ping netcat-openbsd lsof ncdu rsync unzip zip traceroute \
-  tcpdump sysstat shellcheck
+  tcpdump sysstat shellcheck python3-apt
 dpkg-query -W openssh-server ufw logrotate cron acl iproute2 dnsutils shellcheck
 ~~~
 
