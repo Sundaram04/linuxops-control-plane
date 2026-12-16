@@ -9,11 +9,11 @@ source "${BASH_SOURCE[0]%/*}/../lib/common.sh"
 }
 if (( $# )); then
     [[ $# == 2 && $1 == --apply && -n $2 ]] || die 'See --help'
-    require apt-get date
+    require apt-get dpkg date
     elevate=()
     if (( EUID != 0 )); then require sudo; elevate=(sudo); fi
     umask 077
-    [[ ! -L $2 ]] || die 'Choose a regular patch log path'
+    [[ ! -L $2 && ( ! -e $2 || -f $2 ) ]] || die 'Choose a regular patch log path'
     exec {log_fd}>>"$2" || die 'Cannot open patch log'
     printf '%s patch review started\n' "$(date -Is)" >&"$log_fd"
     result=FAILED
@@ -27,7 +27,11 @@ if (( $# )); then
         die 'Patch cancelled'
     fi
     readout "${elevate[@]}" apt-get --no-remove upgrade
-    readout dpkg --audit
+    audit=$(dpkg --audit) || die 'Cannot audit package state after patching'
+    if [[ -n $audit ]]; then
+        printf '%s\n' "$audit" >&2
+        die 'Package audit reported problems after patching'
+    fi
     result=SUCCEEDED
 else
     [[ -x /usr/bin/python3 ]] || die 'Install python3 and python3-apt'
