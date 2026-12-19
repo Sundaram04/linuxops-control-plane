@@ -1,16 +1,16 @@
 # LinuxOps Control Plane
 
-A three-server lab for practicing Linux infrastructure operations. Phase 1 covers provisioning, least-privilege administration, Bash diagnostics, systemd, cron, patching, and file recovery. The implementation is on the [Phase 1 branch](https://github.com/Sundaram04/linuxops-control-plane/tree/phase-1/linux-foundation). WSL and container validation are recorded in the [test report](docs/phase-1-test-report.md). Three-VM acceptance is pending.
+A three-server lab for practicing Linux infrastructure operations. Phase 1 covers provisioning, least-privilege administration, Bash diagnostics, systemd, cron, patching, and file recovery. The implementation is on the [Phase 1 branch](https://github.com/Sundaram04/linuxops-control-plane/tree/phase-1/linux-foundation). WSL and container validation are recorded in the [test report](docs/phase-1-test-report.md). All three VirtualBox VMs are registered. Guest installation and acceptance are in progress.
 
 ## Lab topology
 
-| Ubuntu Server 24.04 LTS VM | Role | Proposed private IPv4 |
+| Ubuntu Server 26.04.1 LTS VM | Role | Proposed private IPv4 |
 | --- | --- | --- |
 | linuxops-control | Administration and peer checks | 192.168.56.10 |
 | linuxops-app01 | Sample service and backup exercises | 192.168.56.11 |
 | linuxops-worker01 | Secondary managed workload | 192.168.56.12 |
 
-The lab design gives each VM a VirtualBox host-only interface on the proposed 192.168.56.0/24 subnet and its own NAT adapter for outbound access. Use a different private subnet if the host has an overlapping route. SSH uses keys and a private-interface UFW rule. The heartbeat uses the system journal and requires no inbound socket. [Architecture](docs/architecture.md) · [Network design](infrastructure/virtualbox/network-design.md)
+Each registered VM has a host-only adapter on the 192.168.56.0/24 subnet and a NAT adapter for outbound access. Guest setup includes key-based SSH and a private-interface UFW rule. The heartbeat uses the system journal and requires no inbound socket. [Architecture](docs/architecture.md) · [Network design](infrastructure/virtualbox/network-design.md)
 
 ## Install and operate
 
