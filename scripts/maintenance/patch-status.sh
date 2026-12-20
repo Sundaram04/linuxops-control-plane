@@ -42,14 +42,39 @@ try:
 except ImportError:
     sys.exit("Install the Ubuntu python3-apt package.")
 
+def read_security_archive(os_release_path="/etc/os-release"):
+    codename = ""
+    try:
+        with open(os_release_path, encoding="utf-8") as handle:
+            for line in handle:
+                line = line.strip()
+                if line.startswith("VERSION_CODENAME="):
+                    codename = line.split("=", 1)[1].strip().strip('"').strip("'")
+                    break
+                if line.startswith("UBUNTU_CODENAME=") and not codename:
+                    codename = line.split("=", 1)[1].strip().strip('"').strip("'")
+    except OSError:
+        pass
+    return f"{codename}-security" if codename else ""
+
+security_archive = read_security_archive()
+
 with apt.Cache() as cache:
     count = 0
     for package in cache:
         if not package.is_upgradable or not package.candidate:
             continue
         candidate = package.candidate
-        security = any(origin.trusted and origin.origin == "Ubuntu"
-                       and origin.archive == "noble-security" for origin in candidate.origins)
+        security = any(
+            origin.trusted
+            and origin.origin == "Ubuntu"
+            and (
+                origin.archive == security_archive
+                if security_archive
+                else origin.archive.endswith("-security")
+            )
+            for origin in candidate.origins
+        )
         label = "ubuntu-security" if security else "other-or-unknown"
         print(f"{package.name}\t{package.installed.version}\t{candidate.version}\t{label}")
         count += 1
