@@ -1,0 +1,9 @@
+# Install as /etc/cron.d/linuxops on the app guest after preparing the owned paths.
+SHELL=/bin/bash
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+HOME=/var/lib/linuxops
+# Health, disk, backup, and log rotation share one lock.
+*/15 * * * * appuser /usr/bin/bash /opt/linuxops-control-plane/scripts/maintenance/scheduled-job.sh /var/log/linuxops/health.log /var/lib/linuxops/run/cron.lock /usr/bin/bash /opt/linuxops-control-plane/scripts/system/system-health.sh
+7 * * * * appuser /usr/bin/bash /opt/linuxops-control-plane/scripts/maintenance/scheduled-job.sh /var/log/linuxops/disk.log /var/lib/linuxops/run/cron.lock /usr/bin/bash /opt/linuxops-control-plane/scripts/system/disk-monitor.sh 80 95 '' /
+12 2 * * * appuser /usr/bin/bash /opt/linuxops-control-plane/scripts/maintenance/scheduled-job.sh /var/log/linuxops/backup.log /var/lib/linuxops/run/cron.lock /usr/bin/bash /opt/linuxops-control-plane/scripts/backup/backup.sh /srv/linuxops/app /var/lib/linuxops/backups 7
+38 3 * * * appuser /usr/bin/bash /opt/linuxops-control-plane/scripts/maintenance/scheduled-job.sh /var/log/linuxops/cleanup.log /var/lib/linuxops/run/cron.lock /usr/bin/bash /opt/linuxops-control-plane/scripts/maintenance/cleanup.sh /etc/linuxops/logrotate.conf /var/lib/linuxops/run/logrotate.status

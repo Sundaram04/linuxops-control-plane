@@ -1,0 +1,14 @@
+[Unit]
+Description=LinuxOps on-demand system health report
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+ExecStart=/usr/bin/bash /opt/linuxops-control-plane/scripts/system/system-health.sh
+TimeoutStartSec=60s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+StandardOutput=journal
+StandardError=journal

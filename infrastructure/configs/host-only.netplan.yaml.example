@@ -1,0 +1,10 @@
+# Replace the interface and address with the values for this VM.
+network:
+  version: 2
+  ethernets:
+    enp0s8:
+      dhcp4: false
+      dhcp6: false
+      accept-ra: false
+      optional: true
+      addresses: [192.168.56.10/24]

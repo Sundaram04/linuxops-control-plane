@@ -1,0 +1,5 @@
+# Install only after verifying key login and effective sshd settings.
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+PubkeyAuthentication yes
