@@ -18,7 +18,15 @@ sudo apt install openssh-server ufw logrotate cron acl curl wget git nano htop t
 dpkg-query -W openssh-server ufw logrotate cron acl iproute2 dnsutils shellcheck
 ~~~
 
-Verify the package sources point to trusted Ubuntu Noble repositories with the noble-security suite. The default archive and mirror can vary. If NTP is still synchronizing, inspect systemctl status systemd-timesyncd and the outbound NAT path. Record versions and UTC synchronization from each guest.
+Verify the package sources point to trusted Ubuntu release repositories with the active `<codename>-security` suite (for example, `resolute-security` on Ubuntu 26.04.1 LTS). The default archive and mirror can vary. If NTP is still synchronizing, inspect systemctl status systemd-timesyncd and the outbound NAT path. Record versions and UTC synchronization from each guest.
+
+To resolve lab peer hostnames over the host-only network without local DNS, add the verified private addresses to `/etc/hosts` on each installed guest (omitting any unprovisioned host):
+
+~~~text
+192.168.56.10 linuxops-control
+192.168.56.11 linuxops-app01
+192.168.56.12 linuxops-worker01
+~~~
 
 ## SSH and firewall
 

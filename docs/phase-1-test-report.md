@@ -22,8 +22,15 @@ The container exercised real commands in an isolated network namespace with its 
 
 ## Three-VM acceptance
 
-- [ ] Install VirtualBox and create the three guests with dedicated local storage. Recheck network overlap and free space before allocating disks. Follow the [VirtualBox setup guide](../infrastructure/virtualbox/setup-guide.md).
-- [ ] Record configured IPs, hostnames, UTC synchronization, real package versions, and both routes on each guest.
+### Host-side & WSL2 re-verification (20 December 2026)
+
+- **WSL2 (Ubuntu 24.04.4 LTS):** Re-ran `bash -n` on all 22 project `.sh` files, `tests/test-system-scripts.sh`, `tests/test-backup-restore.sh`, `tests/test-network-connectivity.sh --dns localhost`, and a unit check of `patch-status.sh` codename detection (`noble-security` and `resolute-security`) — all **PASS** in WSL2 (`shellcheck` not installed in WSL2).
+- **`linuxops-control` (VirtualBox VM `9227d018-bf99-4742-b477-614f90e7be6e`):** Confirmed VM running, TCP 22 reachable at `192.168.56.10` from Windows `Ethernet 2` (`192.168.56.1`), `SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.8` ED25519 host-key handshake verified, and Windows Ed25519 key generated (`~/.ssh/linuxops_lab`). Guest-side SSH execution is **BLOCKED** pending initial interactive password authorization of `~/.ssh/authorized_keys` on `linuxops-control`.
+
+### Guest acceptance checklist
+
+- [x] Install VirtualBox and register the three guests with dedicated local storage under `D:\VirtualBox VMs`. Follow the [VirtualBox setup guide](../infrastructure/virtualbox/setup-guide.md).
+- [ ] Record configured IPs, hostnames, UTC synchronization, real package versions, and both routes on each guest. (`linuxops-control` installed; guest-side verification **BLOCKED** on initial SSH `authorized_keys` setup.)
 - [ ] Validate TCP 22 and key-based SSH on the exact host-only subnet, all six directed peer connectivity checks, and UFW policy. Verify no NAT forwarding exists. **BLOCKED** until the guests are built.
 - [ ] Validate role identities, ACLs, installed unit startup and recovery, actual cron schedules, and the package workflow on the VM roles. **NOT RUN** on guests.
 - [ ] Repeat the five drills on the appropriate VM and record results for this topology. **NOT RUN** on guests.

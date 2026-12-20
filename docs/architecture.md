@@ -1,6 +1,6 @@
 # Phase 1 architecture
 
-Three Ubuntu Server 24.04 LTS guests on one Windows host provide independent kernels, systemd instances, filesystems, and firewalls. The control guest is the operator workstation. The application guest hosts the sample unit and test data. The worker guest provides a second independently managed workload environment.
+Three Ubuntu Server 26.04.1 LTS guests on one Windows host provide independent kernels, systemd instances, filesystems, and firewalls. The control guest is the operator workstation. The application guest hosts the sample unit and test data. The worker guest provides a second independently managed workload environment.
 
 ~~~text
 Windows host (.1)

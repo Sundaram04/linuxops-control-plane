@@ -10,7 +10,7 @@ bash scripts/maintenance/patch-status.sh
 apt-get -s upgrade
 ~~~
 
-The status script reads cached APT metadata through Ubuntu's python3-apt package. Refresh with sudo apt update before making decisions. The security label reflects the selected candidate's trusted noble-security origin and can miss superseded versions or packages from other update channels. The reboot marker is supplied by packages and should be reviewed alongside kernel and service state.
+The status script reads cached APT metadata through Ubuntu's python3-apt package. Refresh with sudo apt update before making decisions. The security label reflects the selected candidate's trusted `<codename>-security` origin (detected from `/etc/os-release`) and can miss superseded versions or packages from other update channels. The reboot marker is supplied by packages and should be reviewed alongside kernel and service state.
 
 Run the controlled upgrade from a VM console or with console access available. The script refreshes metadata, previews a no-removals upgrade, asks for PATCH, and lets APT display its confirmation. sudo is used for APT when the operator is not root.
 
